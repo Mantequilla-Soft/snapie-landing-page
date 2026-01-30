@@ -14,9 +14,9 @@ export function DownloadSection() {
               <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" />
               <Image
                 src="/branding/mascot-mobile.png"
-                alt="Snapie mascot holding a smartphone with the Hive Snaps app"
-                width={400}
-                height={400}
+                alt="Snapie mascot with crystal wings standing and holding a smartphone"
+                width={450}
+                height={450}
                 className="relative drop-shadow-2xl"
               />
             </div>
