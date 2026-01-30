@@ -9,16 +9,16 @@ const steps = [
   {
     number: '01',
     icon: UserPlus,
-    title: 'Create Your Hive Account',
+    title: 'Log In with Your Hive Account',
     description:
-      'Get a free Hive account to start. Your account is your universal identity across the entire Hive ecosystem.',
+      'Use your existing Hive account or create a new one. Log in securely with your Private Posting Key — your keys are stored only on your device, never on our servers.',
   },
   {
     number: '02',
     icon: Edit3,
     title: 'Share Your First Snap',
     description:
-      'Open Snapie, write something creative, add an image if you want, and post. It is that simple.',
+      'Open Snapie, write something creative, add an image, audio, or video if you want, and post. It is that simple.',
   },
   {
     number: '03',
