@@ -96,7 +96,7 @@ export default function Home() {
         name: 'Is Snapie free to use?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes! Snapie is completely free to use. There are no subscription fees, no hidden costs, and no transaction fees. You just need a Hive account to get started. If you do not have one, you can request a free account through our faucet.',
+          text: 'Yes! Snapie is completely free to use. There are no subscription fees, no hidden costs, and no transaction fees. You just need a Hive account to get started. If you do not have one, you can create a free account at signup.hive.io.',
         },
       },
       {
@@ -104,7 +104,7 @@ export default function Home() {
         name: 'How do I get a Hive account?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You can request a free Hive account through Snapie by clicking the "Request Hive Account" button. Fill out the form and we will help you create an account. Alternatively, you can create an account through other Hive services or purchase one directly.',
+          text: 'You can create a free Hive account by visiting signup.hive.io. The signup process is quick and easy. Once you have your account, you can start using Snapie right away.',
         },
       },
       {
