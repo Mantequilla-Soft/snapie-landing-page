@@ -97,7 +97,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-12 flex flex-col items-center gap-4 border-t border-border/50 pt-8 md:flex-row md:justify-between">
           <p className="text-sm text-muted-foreground">
-            {new Date().getFullYear()} Snapie. Built by{' '}
+            &copy; {new Date().getFullYear()} Snapie. Built by{' '}
             <Link
               href="https://www.mantequilla-soft.com/"
               target="_blank"

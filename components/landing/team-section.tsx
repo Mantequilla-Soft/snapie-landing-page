@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { User, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 
 interface TeamMember {
   username: string
