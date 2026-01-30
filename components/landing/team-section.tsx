@@ -83,7 +83,7 @@ export function TeamSection() {
             Meet the <span className="text-primary">Team</span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Developed by Meno and JoseAMenac. Snapie is built with love by a small team passionate
+            Snapie is built with love by a small team passionate
             about decentralization and creator empowerment.
           </p>
         </div>
