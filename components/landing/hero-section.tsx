@@ -78,10 +78,10 @@ export function HeroSection() {
             <div className="relative">
               <div className="absolute -inset-8 rounded-full bg-primary/20 blur-3xl" />
               <Image
-                src="/branding/mascot-strong.png"
-                alt="Snapie mascot"
-                width={400}
-                height={400}
+                src="/branding/mascot-hero.png"
+                alt="Snapie mascot - a friendly robot with glowing cyan eyes and crystal wings"
+                width={500}
+                height={500}
                 className="relative animate-float drop-shadow-2xl"
                 priority
               />
