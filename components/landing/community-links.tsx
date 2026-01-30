@@ -1,7 +1,6 @@
 import React from "react"
 import Link from 'next/link'
 import Image from 'next/image'
-import { BookOpen } from 'lucide-react'
 
 // Custom SVG Icons
 function DiscordIcon({ className }: { className?: string }) {
@@ -85,7 +84,7 @@ const communityLinks: CommunityLink[] = [
     href: 'https://hive.io/',
   },
   {
-    icon: BookOpen,
+    icon: HiveIcon,
     title: 'Hive Social Apps',
     description: 'Explore the ecosystem',
     href: 'https://hive.io/en/eco/?t=social',
