@@ -8,7 +8,10 @@ const _geist = Geist({ subsets: ['latin'] })
 const _geistMono = Geist_Mono({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Snapie (Hive Snaps) — Short Content on Hive',
+  title: {
+    default: 'Snapie (Hive Snaps) — Short Content on Hive',
+    template: '%s | Snapie',
+  },
   description:
     'Create and share decentralized short content on the Hive blockchain. Earn rewards for your creativity. Available on Web, iOS, and Android.',
   keywords: [
@@ -20,11 +23,29 @@ export const metadata: Metadata = {
     'short content',
     'crypto rewards',
     'Web3 social',
+    'decentralized app',
+    'dApp',
+    'social media',
+    'content creation',
+    'earn crypto',
   ],
-  authors: [{ name: 'Mantequilla-Soft' }],
+  authors: [{ name: 'Mantequilla-Soft', url: 'https://www.mantequilla-soft.com/' }],
   creator: 'Mantequilla-Soft',
   publisher: 'Mantequilla-Soft',
-  robots: 'index, follow',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  alternates: {
+    canonical: 'https://www.snapie.io/',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -35,10 +56,11 @@ export const metadata: Metadata = {
       'Create and share decentralized short content on the Hive blockchain. Earn rewards for your creativity. Available on Web, iOS, and Android.',
     images: [
       {
-        url: '/branding/og-image.png',
+        url: 'https://www.snapie.io/branding/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Snapie - Short Content on Hive',
+        alt: 'Snapie - Short Content on Hive Blockchain',
+        type: 'image/png',
       },
     ],
   },
@@ -47,14 +69,17 @@ export const metadata: Metadata = {
     title: 'Snapie (Hive Snaps) — Short Content on Hive',
     description:
       'Create and share decentralized short content on the Hive blockchain. Earn rewards for your creativity.',
-    images: ['/branding/og-image.png'],
+    images: ['https://www.snapie.io/branding/og-image.png'],
+    creator: '@snapie',
   },
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',
   },
   metadataBase: new URL('https://www.snapie.io'),
-    generator: 'v0.app'
+  generator: 'v0.app',
+  category: 'technology',
+  applicationName: 'Snapie',
 }
 
 export const viewport: Viewport = {
