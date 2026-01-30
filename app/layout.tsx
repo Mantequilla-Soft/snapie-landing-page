@@ -1,4 +1,3 @@
-import { Toaster } from "@/components/ui/sonner"
 import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
@@ -51,21 +50,8 @@ export const metadata: Metadata = {
     images: ['/branding/og-image.png'],
   },
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: '/favicon.png',
+    apple: '/favicon.png',
   },
   metadataBase: new URL('https://www.snapie.io'),
     generator: 'v0.app'
