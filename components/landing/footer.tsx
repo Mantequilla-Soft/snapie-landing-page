@@ -32,11 +32,11 @@ export function Footer() {
           <div className="flex flex-col items-center md:items-start">
             <Link href="/" className="mb-4 flex items-center gap-2">
               <Image
-                src="/branding/mascot.png"
-                alt="Snapie mascot"
+                src="/branding/logo.png"
+                alt="Snapie logo"
                 width={40}
                 height={40}
-                className="h-10 w-10"
+                className="h-10 w-10 rounded-lg"
               />
               <span className="text-xl font-bold text-foreground">Snapie</span>
             </Link>
