@@ -45,17 +45,24 @@ export async function GET() {
     })
 
     const data = await response.json()
+    console.log('[v0] Hive API response:', JSON.stringify(data).slice(0, 500))
 
     if (data.error) {
-      console.error('Hive API error:', data.error)
+      console.error('[v0] Hive API error:', data.error)
       return NextResponse.json({ error: 'Failed to fetch snaps' }, { status: 500 })
     }
 
     const posts: HivePost[] = data.result || []
+    console.log('[v0] Total posts fetched:', posts.length)
+    console.log('[v0] Post permlinks:', posts.map(p => p.permlink))
 
     // Filter to only include actual snaps (permlink starts with "snap-")
     const snaps: Snap[] = posts
-      .filter((post) => post.permlink.startsWith('snap-'))
+      .filter((post) => {
+        const isSnap = post.permlink.startsWith('snap-')
+        console.log('[v0] Post', post.permlink, 'isSnap:', isSnap)
+        return isSnap
+      })
       .slice(0, 12)
       .map((post) => {
         // Try to extract image from json_metadata
