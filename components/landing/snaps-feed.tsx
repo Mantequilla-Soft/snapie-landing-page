@@ -132,21 +132,17 @@ export function SnapsFeed() {
     setError(null)
 
     try {
-      console.log('[v0] Fetching snaps from API...')
       const response = await fetch('/api/snaps')
-      console.log('[v0] API response status:', response.status)
       const data = await response.json()
-      console.log('[v0] API response data:', data)
 
       if (data.error) {
         throw new Error(data.error)
       }
 
-      console.log('[v0] Snaps received:', data.snaps?.length || 0)
       setSnaps(data.snaps || [])
     } catch (err) {
       setError('Failed to load snaps. Please try again.')
-      console.error('[v0] Error fetching snaps:', err)
+      console.error('Error fetching snaps:', err)
     } finally {
       setLoading(false)
       setRefreshing(false)
