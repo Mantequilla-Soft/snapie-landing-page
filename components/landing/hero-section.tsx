@@ -13,42 +13,42 @@ export function HeroSection() {
         {/* Content */}
         <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
-            <span className="text-sm font-medium text-primary">Built on Hive Blockchain</span>
+            <span className="text-sm font-medium text-primary">Community-first social</span>
           </div>
 
           <h1 className="mb-6 text-balance text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">
-            Short Content,{' '}
-            <span className="text-primary glow-text-cyan">Real Ownership</span>
+            Short posts,{' '}
+            <span className="text-primary glow-text-cyan">real connections</span>
           </h1>
 
           <p className="mb-8 max-w-xl text-pretty text-lg text-muted-foreground lg:text-xl">
-            Snapie (Hive Snaps) lets you create and share bite-sized content on the decentralized
-            Hive blockchain. Own your data, earn crypto rewards, and join a thriving community of
-            creators.
+            Snapie is a fresh take on social: share quick updates, photos, and moments, follow
+            creators you love, and keep control of your profile and content. Simple, friendly, and
+            built for everyday sharing.
           </p>
 
           {/* CTAs */}
           <div className="mb-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             <Button size="lg" asChild className="glow-cyan">
               <Link href="https://www.snapie.io/" target="_blank" rel="noopener noreferrer">
-                Launch Web App
+                Open Snapie
                 <ExternalLink className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="border-primary/50 text-primary bg-transparent hover:bg-primary/10 hover:text-primary">
               <Link href="#download">
                 <Smartphone className="mr-2 h-4 w-4" />
-                Get Mobile App
+                Get the app
               </Link>
             </Button>
             <Button
               size="lg"
-              variant="ghost"
+              variant="outline"
               asChild
-              className="text-muted-foreground hover:bg-primary/10 hover:text-primary"
+              className="border-primary/50 text-primary bg-transparent hover:bg-primary/10 hover:text-primary"
             >
               <Link href="https://signup.hive.io/" target="_blank" rel="noopener noreferrer">
-                Get Hive Account
+                Create free account
               </Link>
             </Button>
           </div>
@@ -57,13 +57,13 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center justify-center gap-6 lg:justify-start">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Shield className="h-4 w-4 text-primary" />
-              <span>Decentralized & Censorship-Resistant</span>
+              <span>No ads. No noisy algorithms.</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <svg className="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
               </svg>
-              <span>Open Source</span>
+              <span>Open and transparent</span>
             </div>
           </div>
         </div>

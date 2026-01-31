@@ -115,6 +115,7 @@ export function SnapCard({ snap }: SnapCardProps) {
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
                 loading="lazy"
+                scrolling="no"
               />
             </div>
           )}
