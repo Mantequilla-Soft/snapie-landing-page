@@ -68,7 +68,12 @@ export function DownloadSection() {
                   Google Play
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild className="gap-2 border-primary/50 text-primary hover:bg-primary/10 bg-transparent">
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                className="gap-2 border-primary/50 bg-transparent text-primary hover:border-primary/70 hover:bg-primary/10 hover:text-primary"
+              >
                 <Link href="https://www.snapie.io/" target="_blank" rel="noopener noreferrer">
                   <Image
                     src="/branding/logo.png"

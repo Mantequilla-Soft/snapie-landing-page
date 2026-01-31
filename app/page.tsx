@@ -1,6 +1,7 @@
 import { Navigation } from '@/components/landing/navigation'
 import { HeroSection } from '@/components/landing/hero-section'
 import { SocialProof } from '@/components/landing/social-proof'
+import { TrendingSnaps } from '@/components/landing/trending-snaps'
 import { FeaturesSection } from '@/components/landing/features-section'
 import { HowItWorks } from '@/components/landing/how-it-works'
 import { DownloadSection } from '@/components/landing/download-section'
@@ -57,10 +58,7 @@ export default function Home() {
     name: 'Mantequilla-Soft',
     url: 'https://www.mantequilla-soft.com/',
     logo: 'https://www.snapie.io/branding/logo.png',
-    sameAs: [
-      'https://github.com/Mantequilla-Soft',
-      'https://discord.gg/CgJP7t7nWy',
-    ],
+    sameAs: ['https://github.com/Mantequilla-Soft', 'https://discord.gg/CgJP7t7nWy'],
   }
 
   const faqSchema = {
@@ -118,12 +116,6 @@ export default function Home() {
     ],
   }
 
-  const jsonLd = {
-    softwareAppSchema,
-    organizationSchema,
-    faqSchema,
-  }
-
   return (
     <>
       <script
@@ -145,6 +137,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <SocialProof />
+        <TrendingSnaps />
         <FeaturesSection />
         <HowItWorks />
         <DownloadSection />

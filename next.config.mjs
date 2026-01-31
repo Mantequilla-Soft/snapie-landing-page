@@ -5,8 +5,13 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.hive.blog',
+      },
+    ],
   },
- 
 }
 
 export default nextConfig

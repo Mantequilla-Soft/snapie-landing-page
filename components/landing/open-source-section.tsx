@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Github, ExternalLink } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 
 const repos = [
   {
@@ -34,17 +33,6 @@ export function OpenSourceSection() {
               core.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-              {repos.map((repo) => (
-                <Button key={repo.name} variant="outline" asChild className="gap-2 border-primary/50 text-primary hover:bg-primary/10 bg-transparent">
-                  <Link href={repo.href} target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4" />
-                    {repo.name}
-                    <ExternalLink className="h-3 w-3" />
-                  </Link>
-                </Button>
-              ))}
-            </div>
           </div>
 
           {/* Repos Cards */}
