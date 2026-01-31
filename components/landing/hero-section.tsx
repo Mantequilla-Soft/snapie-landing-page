@@ -35,7 +35,7 @@ export function HeroSection() {
                 <ExternalLink className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" asChild className="border-primary/50 text-primary hover:bg-primary/10 bg-transparent">
+            <Button size="lg" variant="outline" asChild className="border-primary/50 text-primary bg-transparent hover:bg-primary/10 hover:text-primary">
               <Link href="#download">
                 <Smartphone className="mr-2 h-4 w-4" />
                 Get Mobile App
@@ -45,7 +45,7 @@ export function HeroSection() {
               size="lg"
               variant="ghost"
               asChild
-              className="text-muted-foreground hover:text-primary"
+              className="text-muted-foreground hover:bg-primary/10 hover:text-primary"
             >
               <Link href="https://signup.hive.io/" target="_blank" rel="noopener noreferrer">
                 Get Hive Account

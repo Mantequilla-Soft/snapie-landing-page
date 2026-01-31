@@ -49,7 +49,7 @@ export function Navigation() {
           <Button
             variant="outline"
             asChild
-            className="border-primary/50 text-primary hover:bg-primary/10 bg-transparent"
+            className="border-primary/50 text-primary bg-transparent hover:bg-primary/10 hover:text-primary"
           >
             <Link href="https://signup.hive.io/" target="_blank" rel="noopener noreferrer">
               Get Hive Account
@@ -95,7 +95,7 @@ export function Navigation() {
               <Button
                 variant="outline"
                 asChild
-                className="w-full border-primary/50 text-primary hover:bg-primary/10 bg-transparent"
+                className="w-full border-primary/50 text-primary bg-transparent hover:bg-primary/10 hover:text-primary"
               >
                 <Link
                   href="https://signup.hive.io/"
