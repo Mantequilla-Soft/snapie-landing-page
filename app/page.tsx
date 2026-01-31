@@ -1,5 +1,6 @@
 import { Navigation } from '@/components/landing/navigation'
 import { HeroSection } from '@/components/landing/hero-section'
+import { SnapsFeed } from '@/components/landing/snaps-feed'
 import { SocialProof } from '@/components/landing/social-proof'
 import { FeaturesSection } from '@/components/landing/features-section'
 import { HowItWorks } from '@/components/landing/how-it-works'
@@ -144,6 +145,7 @@ export default function Home() {
       <Navigation />
       <main>
         <HeroSection />
+        <SnapsFeed />
         <SocialProof />
         <FeaturesSection />
         <HowItWorks />
