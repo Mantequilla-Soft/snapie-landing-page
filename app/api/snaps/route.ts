@@ -89,9 +89,22 @@ function formatSnap(comment: HiveComment): Snap {
 
 export async function GET() {
   try {
-    // Snaps in the Snapie community are comments under snap containers
-    // We need to fetch recent snap containers and get their comments
-    // The snap containers are posted by @peak.snaps or similar accounts
+    // First, let's inspect a known Snapie community snap to understand the structure
+    const testSnapResponse = await fetch('https://api.hive.blog', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        method: 'bridge.get_post',
+        params: {
+          author: 'selfhelp4trolls',
+          permlink: 'snap-1769866223336',
+        },
+        id: 0,
+      }),
+    })
+    const testSnapData = await testSnapResponse.json()
+    console.log('[v0] Example snap structure:', JSON.stringify(testSnapData.result, null, 2))
 
     // First, get the latest snap containers from the Hive Snaps category
     const containersResponse = await fetch('https://api.hive.blog', {
