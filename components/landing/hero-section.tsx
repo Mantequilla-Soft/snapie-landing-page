@@ -11,7 +11,7 @@ export function HeroSection() {
 
       <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-12 px-4 py-16 lg:flex-row lg:gap-8 lg:px-8 lg:py-24">
         {/* Content */}
-        <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left">
+        <div className="order-2 flex flex-1 flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
             <span className="text-sm font-medium text-primary">Community-first social</span>
           </div>
@@ -69,7 +69,7 @@ export function HeroSection() {
         </div>
 
         {/* Mascot Image */}
-        <div className="relative flex flex-1 items-center justify-center">
+        <div className="order-1 relative flex flex-1 items-center justify-center lg:order-2">
           <div className="relative">
             <div className="absolute -inset-8 rounded-full bg-primary/20 blur-3xl" />
             <Image
