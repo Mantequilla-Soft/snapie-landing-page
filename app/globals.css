@@ -39,11 +39,14 @@
   --sidebar-border: oklch(0.28 0.02 260);
   --sidebar-ring: oklch(0.82 0.18 195);
   
-  /* Custom Snapie colors */
-  --cyan: oklch(0.82 0.18 195);
-  --cyan-glow: oklch(0.82 0.18 195 / 0.4);
+  /* Updated Snapie brand colors (matched to logo text) */
+  --cyan: oklch(0.72 0.20 235);
+  --cyan-glow: oklch(0.72 0.20 235 / 0.4);
+
   --navy-deep: oklch(0.10 0.02 260);
-  --navy-mid: oklch(0.16 0.02 260);
+  --navy-mid:  oklch(0.16 0.02 260);
+}
+
 }
 
 .dark {
