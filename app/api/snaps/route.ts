@@ -1,17 +1,21 @@
 import { NextResponse } from 'next/server'
 
-interface HivePost {
+const SNAPIE_COMMUNITY = 'hive-178315'
+
+interface HiveComment {
   author: string
   permlink: string
-  title: string
   body: string
   created: string
   json_metadata: string
   pending_payout_value: string
   total_payout_value: string
   curator_payout_value: string
-  active_votes: { voter: string; weight: number }[]
+  active_votes: { voter: string; weight: number; rshares: number }[]
   children: number
+  parent_author: string
+  parent_permlink: string
+  depth: number
   category: string
 }
 
@@ -26,75 +30,156 @@ interface Snap {
   payout: string
 }
 
+// Helper to extract image from body or metadata
+function extractImage(body: string, jsonMetadata: string): string | undefined {
+  // Try to extract from json_metadata first
+  try {
+    const metadata = JSON.parse(jsonMetadata || '{}')
+    if (metadata.image && metadata.image.length > 0) {
+      return metadata.image[0]
+    }
+  } catch {
+    // Ignore JSON parse errors
+  }
+
+  // Try to extract from body (markdown image)
+  const imgMatch = body.match(/!\[.*?\]\((https?:\/\/[^\s)]+)\)/)
+  if (imgMatch) {
+    return imgMatch[1]
+  }
+
+  // Try to extract from body (plain URL to image)
+  const urlMatch = body.match(/(https?:\/\/[^\s]+\.(?:jpg|jpeg|png|gif|webp))/i)
+  if (urlMatch) {
+    return urlMatch[1]
+  }
+
+  return undefined
+}
+
+// Helper to format a comment as a Snap
+function formatSnap(comment: HiveComment): Snap {
+  const image = extractImage(comment.body, comment.json_metadata)
+
+  // Calculate total payout
+  const pendingPayout = parseFloat(comment.pending_payout_value?.replace(' HBD', '') || '0')
+  const totalPayout = parseFloat(comment.total_payout_value?.replace(' HBD', '') || '0')
+  const curatorPayout = parseFloat(comment.curator_payout_value?.replace(' HBD', '') || '0')
+  const payout = pendingPayout + totalPayout + curatorPayout
+
+  // Clean body: remove images and truncate
+  const cleanBody = comment.body
+    .replace(/!\[.*?\]\(.*?\)/g, '') // Remove markdown images
+    .replace(/(https?:\/\/[^\s]+\.(?:jpg|jpeg|png|gif|webp))/gi, '') // Remove image URLs
+    .replace(/\n+/g, ' ') // Replace newlines with spaces
+    .trim()
+    .slice(0, 280)
+
+  return {
+    author: comment.author,
+    permlink: comment.permlink,
+    body: cleanBody,
+    created: comment.created,
+    image,
+    votes: comment.active_votes?.length || 0,
+    comments: comment.children || 0,
+    payout: payout.toFixed(2),
+  }
+}
+
 export async function GET() {
   try {
-    // Fetch posts from the Snapie community (hive-178315) using the Hive Bridge API
-    const response = await fetch('https://api.hive.blog', {
+    // Snaps in the Snapie community are comments under snap containers
+    // We need to fetch recent snap containers and get their comments
+    // The snap containers are posted by @peak.snaps or similar accounts
+
+    // First, get the latest snap containers from the Hive Snaps category
+    const containersResponse = await fetch('https://api.hive.blog', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         jsonrpc: '2.0',
-        method: 'bridge.get_ranked_posts',
+        method: 'bridge.get_account_posts',
         params: {
-          sort: 'created',
-          tag: 'hive-178315',
-          limit: 20,
+          sort: 'posts',
+          account: 'peak.snaps',
+          limit: 5,
         },
         id: 1,
       }),
     })
 
-    const data = await response.json()
+    const containersData = await containersResponse.json()
 
-    if (data.error) {
-      console.error('Hive API error:', data.error)
-      return NextResponse.json({ error: 'Failed to fetch snaps' }, { status: 500 })
+    if (containersData.error) {
+      console.error('Hive API error fetching containers:', containersData.error)
+      return NextResponse.json({ error: 'Failed to fetch snap containers' }, { status: 500 })
     }
 
-    const posts: HivePost[] = data.result || []
+    const containers = containersData.result || []
+    const allSnaps: Snap[] = []
 
-    // All posts in the hive-178315 community are snaps
-    const snaps: Snap[] = posts
-      .slice(0, 12)
-      .map((post) => {
-        // Try to extract image from json_metadata
-        let image: string | undefined
-        try {
-          const metadata = JSON.parse(post.json_metadata || '{}')
-          if (metadata.image && metadata.image.length > 0) {
-            image = metadata.image[0]
-          }
-        } catch {
-          // Ignore JSON parse errors
-        }
+    // For each container, fetch its comments (the actual snaps)
+    for (const container of containers) {
+      if (!container.permlink.startsWith('snap-container-')) continue
 
-        // If no image in metadata, try to extract from body
-        if (!image) {
-          const imgMatch = post.body.match(/!\[.*?\]\((https?:\/\/[^\s)]+)\)/)
-          if (imgMatch) {
-            image = imgMatch[1]
-          }
-        }
-
-        // Calculate total payout
-        const pendingPayout = parseFloat(post.pending_payout_value?.replace(' HBD', '') || '0')
-        const totalPayout = parseFloat(post.total_payout_value?.replace(' HBD', '') || '0')
-        const curatorPayout = parseFloat(post.curator_payout_value?.replace(' HBD', '') || '0')
-        const payout = pendingPayout + totalPayout + curatorPayout
-
-        return {
-          author: post.author,
-          permlink: post.permlink,
-          body: post.body.replace(/!\[.*?\]\(.*?\)/g, '').trim().slice(0, 280), // Remove images and truncate
-          created: post.created,
-          image,
-          votes: post.active_votes?.length || 0,
-          comments: post.children || 0,
-          payout: payout.toFixed(2),
-        }
+      const discussionResponse = await fetch('https://api.hive.blog', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          method: 'bridge.get_discussion',
+          params: {
+            author: container.author,
+            permlink: container.permlink,
+          },
+          id: 2,
+        }),
       })
 
-    return NextResponse.json({ snaps })
+      const discussionData = await discussionResponse.json()
+
+      if (discussionData.error) {
+        console.error('Error fetching discussion:', discussionData.error)
+        continue
+      }
+
+      const discussion = discussionData.result || {}
+
+      // Get all comments from the discussion
+      for (const key of Object.keys(discussion)) {
+        const comment: HiveComment = discussion[key]
+
+        // Skip the container post itself
+        if (comment.depth === 0) continue
+
+        // Only include snaps (comments with permlink starting with "snap-")
+        if (!comment.permlink.startsWith('snap-')) continue
+
+        // Filter by Snapie community - check if the community tag is in metadata
+        try {
+          const metadata = JSON.parse(comment.json_metadata || '{}')
+          const community = metadata.community || comment.category
+
+          // Only include snaps from the Snapie community
+          if (community === SNAPIE_COMMUNITY || comment.category === SNAPIE_COMMUNITY) {
+            allSnaps.push(formatSnap(comment))
+          }
+        } catch {
+          // If we can't parse metadata, check category directly
+          if (comment.category === SNAPIE_COMMUNITY) {
+            allSnaps.push(formatSnap(comment))
+          }
+        }
+      }
+    }
+
+    // Sort by created date (newest first) and limit to 12
+    const sortedSnaps = allSnaps
+      .sort((a, b) => new Date(b.created).getTime() - new Date(a.created).getTime())
+      .slice(0, 12)
+
+    return NextResponse.json({ snaps: sortedSnaps })
   } catch (error) {
     console.error('Error fetching snaps:', error)
     return NextResponse.json({ error: 'Failed to fetch snaps' }, { status: 500 })
